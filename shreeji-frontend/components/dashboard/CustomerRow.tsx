@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { customer } from "@/types/dashboard";
 import { formatdaysago } from "@/lib/dashboard/formatters";
-import { useTranslation } from 'react-i18next';
-import { getLocalizedName } from '@/lib/transliteration/getLocalizedField';
+
 interface CustomerRowProps {
   customer: customer;
   now: number | null;
@@ -11,11 +10,10 @@ interface CustomerRowProps {
 }
 
 export default function CustomerRow({ customer: c, now, onOpen, onMenuOpen }: CustomerRowProps) {
-  const { i18n } = useTranslation();
-  const displayName = getLocalizedName(c, i18n.language as 'gu' | 'hi' | 'en');
+    const displayName = c.name || '';
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
+   <motion.div
+       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.2 }}
